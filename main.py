@@ -1,20 +1,62 @@
-memory={"name":"jaya","goal":"Become AI engineer","interests":["AI","LLM","FastAPI"]}
-print(memory)
-print("User name:",memory["name"])
-print("User Interests:")
-for interest in memory["interests"]:
-      print(interest)
+# memory={"name":"jaya","goal":"Become AI engineer","interests":["AI","LLM","FastAPI"]}
+# import json
+# from memory_manager import load_memory
+# result=load_memory()
+# print(result)
 
-memory["interests"].append("Django")
-print(memory)
-memory["goal"]="Become AI engineer in 2027"
-print(memory)
 
-memory["interests"].remove("FastAPI")
-print(memory)
+# def load_memory():
+#     print("Loading...")
+#     return {"name": "Jaya"}
 
-if "Java" in memory["interests"]:
-      memory["interests"].remove("Java")
-else:
-        print("Java is not in the interests list.")
+# memory = load_memory()
+# print(memory)
+
+from memory_manager import load_memory, save_memory, add_interest,remove_interest, update_goal,update_name
+
+memory = load_memory()
+add_interest(memory, "Python")
+remove_interest(memory,"LLM")
+update_goal(memory,"Become AI engineeer in 2027")
+update_name(memory,"Jaya bharathi")
+memory=load_memory()
 print(memory)
+# with open ("data/memory.json",'w') as file:
+#     json.dump(memory,file)
+
+# print("Memory saved successfully!")
+# try:
+#         with open("data/memory_test.json","r") as file:
+#             loaded_memory=json.load(file)
+# except FileNotFoundError:
+#       loaded_memory= {"name":"","goal":"","interests":[]}
+#       with open("data/memory_test.json","w") as file:
+#             json.dump(loaded_memory,file, indent=4)
+          
+
+# print(loaded_memory)
+# json_data = json.dumps(memory)
+# print(json_data)
+
+# loaded_data=json.loads(json_data)
+# print(loaded_data)
+# print(loaded_data["name"])
+# print(memory)
+# print("User name:",memory["name"])
+# print("User Interests:")
+# for interest in memory["interests"]:
+#       print(interest)
+
+# memory["interests"].append("Django")
+# print(memory)
+# memory["goal"]="Become AI engineer in 2027"
+# print(memory)
+
+# memory["interests"].remove("FastAPI")
+# print(memory)
+
+# if "Java" in memory["interests"]:
+#       memory["interests"].remove("Java")
+# else:
+#         print("Java is not in the interests list.")
+# print(memory)
