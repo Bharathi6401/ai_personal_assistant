@@ -2,7 +2,9 @@
 
 from memory_manager import load_memory, save_memory, add_interest,remove_interest, update_goal,update_name
 from llm_service import get_llm_response
-from conversation_manager import create_conversation, add_user_message,add_assistant_message,get_conversation_history
+from conversation_manager import create_conversation, add_user_message,add_assistant_message
+from memory_extractor import detect_memory_update
+from memory_updater import confirm_memory_update
 memory = load_memory()
 
 
@@ -11,20 +13,6 @@ User name: {memory["name"]}
 Career goal: {memory["goal"]}
 Interests: {memory["interests"]}
 """
-
-
-# messages=[{"role":"system","content":system_prompt}]
-
-# while True:
-#     user_input=input("You :",)
-#     if user_input.lower() =='exit':
-#         break
-#     messages.append({"role":"user","content":user_input})
-#     result=get_llm_response(messages)
-#     print(result)
-#     messages.append({"role":"assistant","content":result})
-#     print("Total messages:", len(messages))
-
 
 messages=create_conversation(system_prompt)
 while True:
@@ -92,6 +80,48 @@ while True:
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# messages=[{"role":"system","content":system_prompt}]
+
+# while True:
+#     user_input=input("You :",)
+#     if user_input.lower() =='exit':
+#         break
+#     messages.append({"role":"user","content":user_input})
+#     result=get_llm_response(messages)
+#     print(result)
+#     messages.append({"role":"assistant","content":result})
+#     print("Total messages:", len(messages))
 
 
 # memory={"name":"jaya","goal":"Become AI engineer","interests":["AI","LLM","FastAPI"]}

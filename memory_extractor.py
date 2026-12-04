@@ -1,5 +1,5 @@
 from llm_service import get_llm_response
-
+import json
 
 def detect_memory_update(user_input):
     prompt = f"""
@@ -28,9 +28,37 @@ def detect_memory_update(user_input):
     The value should contain the specific interest or goal mentioned by the user.
    
     """
-    messages = [
-    {"role": "user", "content": prompt}]
+    messages = [{"role": "user", "content": prompt}]
+
     response=get_llm_response(messages)
-    print(response)
-    result = detect_memory_update("I am interested in learning LangChain")
-    print(result)
+    if response is None:
+        return None
+    
+    try:
+        data = json.loads(response)
+
+        if not isinstance(data, dict):
+            print("Invalid response format.")
+            return None
+
+        if "action" not in data or "value" not in data:
+            return None
+
+    except json.JSONDecodeError:
+        print("Invalid JSON response")
+        return None
+    allowed_actions = ["add_interest", "remove_interest", "update_goal", "none"]
+    if data["action"] not in allowed_actions:
+        return None
+
+    if data["action"] != "none" and not data["value"]:
+        return None
+    return data
+
+
+if __name__ == "__main__":
+    result1 = detect_memory_update("I am interested in learning LangChain")
+    print(result1)
+
+    result2 = detect_memory_update("Hello, how are you?")
+    print(result2)
