@@ -1,3 +1,99 @@
+
+
+from memory_manager import load_memory, save_memory, add_interest,remove_interest, update_goal,update_name
+from llm_service import get_llm_response
+from conversation_manager import create_conversation, add_user_message,add_assistant_message,get_conversation_history
+memory = load_memory()
+
+
+system_prompt = f"""
+User name: {memory["name"]}
+Career goal: {memory["goal"]}
+Interests: {memory["interests"]}
+"""
+
+
+# messages=[{"role":"system","content":system_prompt}]
+
+# while True:
+#     user_input=input("You :",)
+#     if user_input.lower() =='exit':
+#         break
+#     messages.append({"role":"user","content":user_input})
+#     result=get_llm_response(messages)
+#     print(result)
+#     messages.append({"role":"assistant","content":result})
+#     print("Total messages:", len(messages))
+
+
+messages=create_conversation(system_prompt)
+while True:
+      user_input=input("You :",)
+      if user_input.lower() =='exit':
+         break
+      add_user_message(messages, user_input)
+      assistant_response=get_llm_response(messages)
+      print(assistant_response)
+      add_assistant_message(messages, assistant_response)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # memory={"name":"jaya","goal":"Become AI engineer","interests":["AI","LLM","FastAPI"]}
 # import json
 # from memory_manager import load_memory
@@ -12,15 +108,41 @@
 # memory = load_memory()
 # print(memory)
 
-from memory_manager import load_memory, save_memory, add_interest,remove_interest, update_goal,update_name
+# add_interest(memory, "Python")
+# remove_interest(memory,"LLM")
+# update_goal(memory,"Become AI engineeer in 2027")
+# update_name(memory,"Jaya bharathi")
+# memory=load_memory()
+# print(memory)
 
-memory = load_memory()
-add_interest(memory, "Python")
-remove_interest(memory,"LLM")
-update_goal(memory,"Become AI engineeer in 2027")
-update_name(memory,"Jaya bharathi")
-memory=load_memory()
-print(memory)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # with open ("data/memory.json",'w') as file:
 #     json.dump(memory,file)
 
