@@ -15,16 +15,61 @@ Interests: {memory["interests"]}
 """
 
 messages=create_conversation(system_prompt)
+# while True:
+#       user_input=input("You :",)
+#       if user_input.lower() =='exit':
+#          break
+#       add_user_message(messages, user_input)
+#       assistant_response=get_llm_response(messages)
+#       print(assistant_response)
+#       add_assistant_message(messages, assistant_response)
+
 while True:
-      user_input=input("You :",)
-      if user_input.lower() =='exit':
-         break
-      add_user_message(messages, user_input)
-      assistant_response=get_llm_response(messages)
-      print(assistant_response)
-      add_assistant_message(messages, assistant_response)
+    user_input = input("You: ")
 
+    if user_input.lower() == "exit":
+        break
 
+    # Step 1: Detect whether the user wants to update memory
+    memory_update = detect_memory_update(user_input)
+
+    # Step 2: Handle memory update
+    if memory_update is not None:
+        action = memory_update["action"]
+        value = memory_update["value"]
+
+        if action != "none":
+            confirm_memory_update(action, value)
+
+            # Reload updated memory
+            memory = load_memory()
+
+            # Refresh system prompt with latest memory
+            system_prompt = f"""
+            User name: {memory["name"]}
+            Career goal: {memory["goal"]}
+            Interests: {memory["interests"]}
+            """
+
+            messages[0] = {
+                "role": "system",
+                "content": system_prompt
+            }
+
+            continue
+
+    # Step 3: Normal conversation
+    add_user_message(messages, user_input)
+
+    assistant_response = get_llm_response(messages)
+
+    if assistant_response is None:
+        print("Sorry, something went wrong. Please try again.")
+        continue
+
+    print("Assistant:", assistant_response)
+
+    add_assistant_message(messages, assistant_response)
 
 
 
