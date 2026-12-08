@@ -43,3 +43,24 @@ collection.add(
 )
 
 print("Documents stored successfully!")
+
+
+query = "I enjoy coding"
+
+response = gemini_client.models.embed_content(
+    model=MODEL,
+    contents=query
+)
+
+query_embedding = response.embeddings[0].values
+
+results = collection.query(
+    query_embeddings=[query_embedding],
+    n_results=3
+)
+
+print("\nRetrieved Documents:")
+print(results["documents"])
+
+print("\nDistances:")
+print(results["distances"])
