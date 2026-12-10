@@ -54,28 +54,47 @@ def generate_rag_answer(prompt):
     return response.choices[0].message.content
 
 if __name__ == "__main__":
-
+    
     question = "How does Django ORM work?"
 
-    # Retrieve chunks from ChromaDB
-    documents = retrieve_chunks(
+    # Retrieve documents and metadata
+    documents, metadatas = retrieve_chunks(
         question,
         source="django_notes.pdf"
     )
 
-    # Convert retrieved chunks into context
+    # Build context
     context = "\n".join(documents)
 
-    # Build RAG prompt
-    prompt = build_rag_prompt(context, question)
-
     # Generate answer
+    prompt = build_rag_prompt(context, question)
     answer = generate_rag_answer(prompt)
 
     print("\nQuestion:", question)
-    print("\nRetrieved documents:", documents)
     print("\nAnswer:", answer)
 
+    print("\nSources:")
+    for metadata in metadatas:
+        print(
+            f"Document: {metadata['source']}, "
+            f"Chunk: {metadata['chunk_index']}"
+        )
+print("\nSources:")
+
+unique_sources = {}
+
+for metadata in metadatas:
+    source = metadata["source"]
+    chunk_index = metadata["chunk_index"]
+
+    if source not in unique_sources:
+        unique_sources[source] = []
+
+    unique_sources[source].append(chunk_index)
+
+for source, chunk_indexes in unique_sources.items():
+    print(f"Document: {source}")
+    print(f"Relevant chunks: {chunk_indexes}")
 # import os
 # from openai import OpenAI
 # from dotenv import load_dotenv

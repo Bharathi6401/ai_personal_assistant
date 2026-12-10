@@ -1,4 +1,3 @@
-
 # retrieve_chunks.py
 
 import chromadb
@@ -33,17 +32,27 @@ def retrieve_chunks(query, source=None, n_results=3):
     # Retrieve relevant chunks
     results = collection.query(**query_args)
 
-    return results["documents"][0]
+    documents = results["documents"][0]
+    metadatas = results["metadatas"][0]
 
+    return documents, metadatas
+
+
+# Test retrieval
 if __name__ == "__main__":
+
     query = "How does Django ORM work?"
 
-    chunks = retrieve_chunks(
+    documents, metadatas = retrieve_chunks(
         query,
         source="django_notes.pdf"
     )
 
-    print(chunks)
+    print("Retrieved Documents:")
+    print(documents)
+
+    print("\nSource Metadata:")
+    print(metadatas)
 # import chromadb
 # from embedding_chunks import generate_embedding
 
