@@ -13,7 +13,7 @@ chain=prompt | llm
 
 response= chain.invoke({
     "role":"Employee details give as JSON format",
-    "topic": "Employee details"
+    "topic": "Bharathi is a Python Developer. Her skills are Python, Django and DRF."
 })
 result=json.loads(response.content)
 print(result)
