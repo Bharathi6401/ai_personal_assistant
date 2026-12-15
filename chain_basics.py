@@ -1,8 +1,19 @@
-from langchain_core.prompts import ChatMessagePromptTemplate
+from langchain_core.prompts import ChatPromptTemplate
 from langchain_groq import ChatGroq
 import os
 from dotenv import load_dotenv
 load_dotenv()
+MODEL="openai/gpt-oss-20b"
+llm=ChatGroq(model=MODEL,api_key=os.getenv("GROQ_API_KEY"))
 
-MODEL="openal/gpt-oss-20s"
-llm=
+
+prompt=ChatPromptTemplate.from_messages([("system","you are {role}"),("human","explain {topic}")])
+
+chain=prompt | llm
+
+response= chain.invoke({
+    "role":"Python developer",
+    "topic": "Decoreators"
+})
+print(response.content)
+    
