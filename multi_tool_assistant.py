@@ -3,6 +3,7 @@ from langchain_groq import ChatGroq
 from langchain_core.messages import ToolMessage,HumanMessage
 # from langchain.agents import create_agent
 from dotenv import load_dotenv
+from langchain_core.messages import ToolMessage, HumanMessage, SystemMessage
 load_dotenv()
 import os
 # from langgraph.checkpoint.memory import InMemorySaver
@@ -29,11 +30,30 @@ tool_map = {
     "get_weather": get_weather
 }
 
-messages = [
-    HumanMessage(
-    content="Calculate my savings. My income is 30000 and expenses are 18000. Also tell me the weather in Chennai."
-)]
+# messages = [
+#     HumanMessage(
+#     content="Calculate my savings. My income is 30000 and expenses are 18000. Also tell me the weather in Chennai."
+# )]
 
+messages = [
+    SystemMessage(content="""
+    You are a helpful personal assistant.
+
+    Rules:
+    1. Remember information from previous messages.
+    2. Use calculate_budget only when both income and expenses are available.
+    3. If any required information is missing, ask the user.
+    4. Never invent missing values.
+    5. Use Indian Rupees (₹) for financial amounts.
+    6. Use only the available tools.
+    """)
+]
+messages.append(
+    HumanMessage(content="My monthly income is ₹30,000.")
+)
+messages.append(
+    HumanMessage(content="My monthly expenses are ₹18,000. Calculate my savings.")
+)
 response = llm_with_tools.invoke(messages)
 
 while True:
@@ -46,6 +66,7 @@ while True:
         break
 
     for tool_call in response.tool_calls:
+        print("Requested tool:", tool_call)
         selected_tool = tool_map[tool_call["name"]]
 
         result = selected_tool.invoke(tool_call["args"])
