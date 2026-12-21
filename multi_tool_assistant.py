@@ -10,10 +10,13 @@ import os
 # checkpointer=InMemorySaver()
 
 llm=ChatGroq(model="openai/gpt-oss-20b",api_key=os.getenv("GROQ_API_KEY"))
-
 @tool
 def calculate_budget(income: float, expenses: float) -> float:
     """Calculate savings by subtracting expenses from income."""
+
+    if income < 0 or expenses < 0:
+        raise ValueError("Income and expenses cannot be negative.")
+
     savings = income - expenses
     return savings
 
@@ -48,12 +51,14 @@ messages = [
     6. Use only the available tools.
     """)
 ]
+# messages.append(
+#     HumanMessage(content="My monthly income is ₹30,000.")
+# )
 messages.append(
-    HumanMessage(content="My monthly income is ₹30,000.")
-)
-messages.append(
-    HumanMessage(content="My monthly expenses are ₹18,000. Calculate my savings.")
-)
+    HumanMessage(
+    content="My income is 30000 and my expenses are -18000. Calculate my savings."
+))
+
 response = llm_with_tools.invoke(messages)
 
 while True:
@@ -69,7 +74,11 @@ while True:
         print("Requested tool:", tool_call)
         selected_tool = tool_map[tool_call["name"]]
 
-        result = selected_tool.invoke(tool_call["args"])
+        try:
+            result = selected_tool.invoke(tool_call["args"])
+
+        except ValueError as e:
+            result = f"Error: {e}"
 
         print("Tool result:", result)
 
