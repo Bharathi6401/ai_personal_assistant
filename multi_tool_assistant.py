@@ -10,27 +10,50 @@ import os
 # checkpointer=InMemorySaver()
 
 llm=ChatGroq(model="openai/gpt-oss-20b",api_key=os.getenv("GROQ_API_KEY"))
+
 @tool
 def calculate_budget(income: float, expenses: float) -> float:
     """Calculate savings by subtracting expenses from income."""
 
-    if income < 0 or expenses < 0:
-        raise ValueError("Income and expenses cannot be negative.")
+    if income <= 0:
+        raise ValueError("Income must be greater than zero.")
 
-    savings = income - expenses
-    return savings
+    if expenses < 0:
+        raise ValueError("Expenses cannot be negative.")
+
+    return income - expenses
 
 @tool
 def get_weather(city: str) -> str:
     """Get weather information for a given city."""
     return f"Sample weather information for {city}."
 
+
+@tool
+def calculate_savings_percentage(income : float, expenses : float) -> float:
+    """Calculate savings percentage from income and expenses"""
+    if income <= 0:
+        raise ValueError("Income must be greater than zero.")
+    
+    if expenses < 0:
+        raise ValueError("Expenses cannot be negative.")
+    savings = calculate_budget.invoke({
+    "income": income,
+    "expenses": expenses
+})
+    percentage=(savings/income)*100
+    return percentage
+
+
+
 tools=[calculate_budget,
-       get_weather]
+       get_weather,
+       calculate_savings_percentage]
 llm_with_tools = llm.bind_tools(tools)
 tool_map = {
     "calculate_budget": calculate_budget,
-    "get_weather": get_weather
+    "get_weather": get_weather,
+    "calculate_savings_percentage":calculate_savings_percentage,
 }
 
 # messages = [
@@ -54,11 +77,11 @@ messages = [
 # messages.append(
 #     HumanMessage(content="My monthly income is ₹30,000.")
 # )
-messages.append(
-    HumanMessage(
-    content="My income is 30000 and my expenses are -18000. Calculate my savings."
+messages.append(HumanMessage(
+    content="My income is ₹40,000 and expenses are ₹25,000. Calculate my savings and percentage, and also get the weather in Chennai."
 ))
 
+# Second LLM interaction
 response = llm_with_tools.invoke(messages)
 
 while True:
