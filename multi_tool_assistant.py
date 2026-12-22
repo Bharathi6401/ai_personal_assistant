@@ -72,15 +72,24 @@ messages = [
     4. Never invent missing values.
     5. Use Indian Rupees (₹) for financial amounts.
     6. Use only the available tools.
+    Before executing any tools, identify all required information
+    for the user's complete request.
+
+    If any required information is missing, ask the user for it first.
+    Do not execute any tools until all required information is available.
+
+    Never assume or invent missing values.
     """)
 ]
 # messages.append(
 #     HumanMessage(content="My monthly income is ₹30,000.")
 # )
 messages.append(HumanMessage(
-    content="My income is ₹40,000 and expenses are ₹25,000. Calculate my savings and percentage, and also get the weather in Chennai."
+    content="My income is ₹50,000. Calculate my savings, savings percentage, and get the weather in Chennai."
 ))
-
+messages.append(HumanMessage(
+    content="My monthly expenses are ₹20,000."
+))
 # Second LLM interaction
 response = llm_with_tools.invoke(messages)
 
